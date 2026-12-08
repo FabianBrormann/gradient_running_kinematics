@@ -3,8 +3,8 @@
 %  Running kinematics on the treadmill at six inclines (1 – 17.5 %)
 %  -----------------------------------------------------------------------
 %  Project : #gradientrunning – Institut für Sportwissenschaft,
-%            Universität Tübingen (Biomechanik)
-%  Author  : Fabian Brormann
+%            Universitaet Tuebingen (Biomechanik)
+%  Authors : T.K. (original code) & Fabian Brormann (supervisor, modified)
 %  Version : 3.0 (2026-12) – single-file version of the former scripts
 %            Butterworth_Batch, Build_JointCenterData, KW_HW_JointCenterData,
 %            USW, SHV_JointCenterData, Laufparameter and the five group scripts
@@ -45,7 +45,7 @@
 %                                 and any Plug-in Gait length still missing
 %                                 is requested in a dialog
 %   <data>/*_<incline>.csv        incline trials (a name ending in _12 = 12.5 %)
-%   Trial names such as "JUM 02.csv" are matched to the Interval Log of
+%   Trial names such as "NN_99.csv" are matched to the Interval Log of
 %   global_PDF.xlsx (JUM02 -> the gradient recorded for that participant).
 %   global_PDF.xlsx               running pace and the interval log, next to
 %                                 this script or in a data folder beside it
