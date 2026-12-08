@@ -16,7 +16,7 @@ This is an own implementation oriented on Plug-in Gait. Numerical equality with 
 
 - MATLAB R2021a or newer.
 - Signal Processing Toolbox (`butter`, `filtfilt`, `findpeaks`). The Statistics Toolbox is not required.
-- `global_PDF.xlsx` next to the script, or in a `data` folder next to the script. The workbook supplies the running pace and, for trial names such as `JUM 02.csv`, the incline from the Interval Log.
+- `global_PDF.xlsx` next to the script, or in a `data` folder next to the script. The workbook supplies the running pace and, for trial names such as `NN_99.csv`, the incline from the Interval Log.
 - A static calibration trial. If the data folder has no calibration CSV, a file dialog asks for it. The individual zeros and the shoe-drop foot offset come from that trial.
 - Vicon ASCII exports with a `Trajectories` block, marker coordinates in millimetres, and the 22 model markers listed below. Foot-strike and foot-off events (`Foot Strike`, `Foot Off`, context Left/Right) are required for gait cycles, USW, contact time and step length. Without them the angles are still written, and those event-based results stay empty.
 
@@ -28,14 +28,14 @@ Dynamic trials are low-pass filtered with a zero-lag Butterworth filter (effecti
 
 ### Recordings in the selected folder
 
-The file prefix does not have to match the participant ID chosen in the second dialog. A folder of `JUM *.csv` files can be connected to P09.
+The file prefix does not have to match the participant ID chosen in the second dialog. A folder of `NN_*.csv` files can be connected to P09.
 
 | File | Role |
 | --- | --- |
 | `*_Cal.csv`, or any CSV whose name contains `Cal` | Standing calibration trial. If none is found, a dialog asks for the file. |
 | `*_Anthropometrie.csv` | Anthropometry, one parameter per line: `key;value;unit`. Lengths in cm or m are converted to mm. |
 | `*_<incline>.csv` | Incline trial. A name ending in `_12` or `_17` is read as 12.5 % or 17.5 %. |
-| `JUM 02.csv` and similar | Incline trial named like the Interval Log. `JUM 02` is matched to trial `JUM02` of the selected participant, and the gradient stored in that row is used. |
+| `NN_99.csv` and similar | Incline trial named like the Interval Log. `NN_99` is matched to trial `NN_99` of the selected participant, and the gradient stored in that row is used. |
 
 Rest recordings (`R1`, `R2`, …) are ignored. An incline that is not one of the six protocol grades is skipped.
 
@@ -70,11 +70,11 @@ The shoe drop is not taken from the anthropometry file. It is the value stored f
 
 `global_PDF.xlsx`, Participants sheet: column A is the participant ID, column AG is the pace in min:s per km. A clock time such as 06:50 is read as 6 min 50 s. Treadmill speed is `1000 / pace` in m/s. Step length is that speed times the step time.
 
-The Interval Log sheet links a trial name (`JUM02`) to the gradient that was actually run.
+The Interval Log sheet links a trial name (`NN_99`) to the gradient that was actually run.
 
 ## Outputs
 
-Results are written to `<chosen folder>/<ID>/`. For the examples below the ID is P09 and one trial label is `JUM02` (the Interval Log name) or `12` (an incline taken from the file name).
+Results are written to `<chosen folder>/<ID>/`. For the examples below the ID is P09 and one trial label is `NN_99` (the Interval Log name) or `12` (an incline taken from the file name).
 
 ### Once per participant
 
@@ -96,8 +96,8 @@ Results are written to `<chosen folder>/<ID>/`. For the examples below the ID is
 
 | File | Contents |
 | --- | --- |
-| `P09_JUM02_TimeSeries.csv` | One row per frame: time, knee, hip, USW and SHV, whether the knee was capped at 180°, and whether a pelvis or thorax marker was reconstructed. |
-| `P09_JUM02_JointCentres.csv` | Hip, knee, ankle and shoulder joint centres in millimetres (LHJC, RHJC, LKJC, RKJC, LAJC, RAJC, LSJC, RSJC). Written when `cfg.exportJointCentres` is true. |
+| `P09_NN_99_TimeSeries.csv` | One row per frame: time, knee, hip, USW and SHV, whether the knee was capped at 180°, and whether a pelvis or thorax marker was reconstructed. |
+| `P09_NN_99_JointCentres.csv` | Hip, knee, ankle and shoulder joint centres in millimetres (LHJC, RHJC, LKJC, RKJC, LAJC, RAJC, LSJC, RSJC). Written when `cfg.exportJointCentres` is true. |
 
 Angle conventions in these files: the knee is the interior angle, with 180° as extension and hyperextension capped at 180°. Hip flexion and ankle dorsiflexion (USW) are positive. All four angles are expressed relative to the participant’s own static zero.
 
