@@ -711,7 +711,7 @@ end
 
 
 function [x, lab] = inclineOfRecording(stem, log)
-% Interval-log name first (JUM 02 -> JUM02), otherwise a trailing incline number.
+% Interval-log name first (NN_99 -> NN99), otherwise a trailing incline number.
 x = NaN;  lab = "";
 key = trialKey(stem);
 hit = find(log.key == key);
