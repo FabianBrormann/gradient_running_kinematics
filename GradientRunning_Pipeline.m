@@ -46,7 +46,7 @@
 %                                 is requested in a dialog
 %   <data>/*_<incline>.csv        incline trials (a name ending in _12 = 12.5 %)
 %   Trial names such as "NN_99.csv" are matched to the Interval Log of
-%   global_PDF.xlsx (JUM02 -> the gradient recorded for that participant).
+%   global_PDF.xlsx (NN99 -> the gradient recorded for that participant).
 %   global_PDF.xlsx               running pace and the interval log, next to
 %                                 this script or in a data folder beside it
 %   <output>/<id>/...             Stage A output
@@ -676,7 +676,7 @@ end
 
 function T = listTrials(rawDir, id, cfg)
 % Incline trials are either named with the incline (_12 = 12.5 %) or named
-% like the Interval Log (JUM 02.csv = trial JUM02 of this participant).
+% like the Interval Log (NN_99.csv = trial NN99 of this participant).
 % Calibration, anthropometry and rest recordings (R1, R2, ...) are skipped.
 % Files named <id>_* are used exclusively when the folder contains any.
 f = dir(fullfile(rawDir, '*.csv'));
